@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lunara Sleep | Premium Mattresses</title>
+<meta name="description" content="Premium mattresses designed for deeper sleep. Free delivery, 100-night trial and 10-year warranty.">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>/* base.css: design tokens, reset, typography, utilities */
+:root{--bg:#faf6f0;--surface:#fff;--text:#1d2540;--muted:#4f5873;--line:#e2d9ca;--accent:#85561f;--accent-ink:#fff;--soft:#f1e9dc;--hero:#efe6d8;--navy:#1d2540;--navy-ink:#f3eee6;--gold:#e2bd85;--ok:#17703f;
+--hi:rgba(255,255,255,.75);--shadow:0 12px 32px rgba(29,37,64,.12);--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Noto Sans Devanagari",system-ui,Arial,sans-serif;--r:1.25rem;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1424;--surface:#182036;--text:#f3eee6;--muted:#b4bcd4;--line:#2a3452;--accent:#d9a766;--accent-ink:#14110a;--soft:#1c2540;--hero:#141b30;--navy:#0a0e1c;--ok:#4cc58a;--hi:rgba(255,255,255,.07);--shadow:0 12px 32px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1424;--surface:#182036;--text:#f3eee6;--muted:#b4bcd4;--line:#2a3452;--accent:#d9a766;--accent-ink:#14110a;--soft:#1c2540;--hero:#141b30;--navy:#0a0e1c;--ok:#4cc58a;--hi:rgba(255,255,255,.07);--shadow:0 12px 32px rgba(0,0,0,.45);color-scheme:dark}
+:lang(hi){--serif:"Noto Sans Devanagari",Georgia,serif}
+html{scroll-behavior:smooth;scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit;text-decoration:none}h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;margin:0}p{margin:0}
+.ic{display:block;flex:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eyebrow{margin:0 0 .75rem;font:600 .75rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.section{padding:5.25rem max(1.5rem,5vw) 0}.head{margin-bottom:2.1rem}.head h2{font-size:clamp(2rem,4vw,3rem);font-weight:600}
+.head.row{display:flex;justify-content:space-between;align-items:end;gap:1rem}.link{font-weight:600;color:var(--accent)}.link:hover{text-decoration:underline}
+.js .reveal:not(.in){opacity:0;transform:translateY(1.5rem)}.reveal{transition:opacity .7s,transform .7s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal:not(.in){opacity:1;transform:none}}
+
+/* components.css: reusable UI parts (buttons, cards, dialogs, chips, bars) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1.6rem;border-radius:999px;border:1.5px solid transparent;font:600 .9375rem var(--sans);cursor:pointer;transition:transform .2s,box-shadow .2s;color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 0 rgba(0,0,0,.3),0 10px 18px rgba(0,0,0,.18)}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 90%,#fff),var(--accent) 60%,color-mix(in srgb,var(--accent) 86%,#000));text-shadow:0 1px 0 rgba(0,0,0,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 color-mix(in srgb,var(--accent) 55%,#000),0 10px 18px rgba(0,0,0,.2)}
+.btn.primary:hover{transform:translateY(-1px)}.btn.primary:active{transform:translateY(3px);box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+.btn.ghost{background:var(--surface);border-color:var(--text);box-shadow:0 3px 0 var(--line)}.btn.ghost:hover{background:var(--text);color:var(--bg)}
+.pill-btn{display:grid;place-items:center;min-width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 .875rem var(--sans);cursor:pointer;box-shadow:inset 0 1px 0 var(--hi),0 2px 5px rgba(0,0,0,.15);position:relative}
+.pill-btn:hover{background:var(--soft)}.pill-btn:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.25)}
+.count{position:absolute;top:.1rem;right:0;min-width:1.15rem;height:1.15rem;border-radius:.6rem;background:var(--accent);color:var(--accent-ink);font:600 .6875rem/1.15rem var(--sans);text-align:center;padding:0 .3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.chip{min-height:2.75rem;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 .875rem var(--sans);cursor:pointer}.chip.on{background:var(--text);color:var(--bg)}
+/* product card */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.card{background:var(--surface);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),0 10px 24px rgba(29,37,64,.08);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-media{position:relative;background:var(--soft);padding:2.1rem 1rem 3.1rem}.card-link{display:block}.mat{width:100%;display:block;transition:transform .5s}.card:hover .mat{transform:scale(1.05)}
+.badge{position:absolute;top:.9rem;left:.9rem;background:var(--navy);color:var(--navy-ink);font:600 .75rem var(--sans);padding:.3rem .75rem;border-radius:999px}
+.wish-btn{position:absolute;top:.4rem;right:.4rem;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.wish-btn::before{content:"";position:absolute;inset:.35rem;border-radius:50%;background:var(--surface);box-shadow:0 3px 8px rgba(0,0,0,.2)}.wish-btn svg{position:relative;fill:none}.wish-btn.on{color:#d1344a}.wish-btn.on svg{fill:currentColor}
+.swatches{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center}
+.sw{position:relative;width:2.75rem;height:2.75rem;border:0;background:none;cursor:pointer}
+.sw::before{content:"";position:absolute;inset:.65rem;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4),inset 0 -2px 3px rgba(0,0,0,.25);transition:.2s}.sw.on::before{transform:scale(1.2);outline:2px solid var(--accent);outline-offset:2px}
+.card-body{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.type{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.card h3{font-size:1.5rem}.card h3 a:hover{color:var(--accent)}
+.rate{color:var(--accent);font-weight:600;font-size:.875rem}.rate span{color:var(--muted);font-weight:400}
+.price{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}.price b{font-size:1.3rem}.price s{color:var(--muted);font-size:.875rem}.price em{font-style:normal;color:var(--ok);font-size:.8125rem;font-weight:600}
+.night-cost{font-size:.8125rem;color:var(--muted)}
+.card-tools{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.size{min-height:2.75rem;flex:1;padding:0 .75rem;border-radius:.75rem;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:500 .875rem var(--sans)}
+.cmp{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;font-size:.875rem;cursor:pointer}.cmp input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+.add-btn{width:100%;margin-top:auto}
+/* glass surfaces: only for floating overlays */
+.glass{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+@supports (backdrop-filter:blur(1px)){.glass{background:color-mix(in srgb,var(--surface) 74%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-color:rgba(255,255,255,.3)}}
+.x{position:absolute;top:.75rem;right:.75rem;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.4rem;cursor:pointer}
+dialog{color:var(--text)}dialog::backdrop{background:rgba(10,14,28,.55)}
+dialog.modal{border-radius:1.5rem;padding:2.1rem;width:min(35rem,92vw);max-height:90vh;overflow:auto;position:fixed}dialog.modal.wide{width:min(56rem,94vw)}
+dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(26.5rem,100%);padding:1.5rem;border-radius:1.5rem 0 0 1.5rem;transform:translateX(100%);transition:transform .3s}
+dialog.drawer[open]{display:flex;flex-direction:column}dialog.drawer.in{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer-head h2{font-size:1.9rem}.drawer .x{position:static}
+.drawer-items{flex:1;overflow:auto;margin:1rem 0}.empty{color:var(--muted)}
+.line{display:grid;grid-template-columns:6rem 1fr;gap:.9rem;padding:.8rem 0;border-bottom:1px solid var(--line)}.line svg{width:100%;background:var(--soft);border-radius:.75rem;padding:.4rem}
+.line b{display:block}.line span{color:var(--muted);font-size:.875rem;display:block}.qty{display:flex;align-items:center;gap:.4rem;margin-top:.4rem}
+.qty button{min-width:2.75rem;height:2.75rem;border-radius:.6rem;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}.qty output{min-width:1.5rem;text-align:center}.qty .rm{margin-left:auto;padding:0 .6rem;font-size:.8125rem}
+.coupon{display:flex;gap:.5rem}.coupon input{flex:1;min-height:2.75rem;padding:0 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:400 .9375rem var(--sans);text-transform:uppercase}
+.coupon-msg{min-height:1.5rem;font-size:.8125rem;color:var(--muted);margin:.3rem 0 .6rem}
+.sum p{display:flex;justify-content:space-between;margin-bottom:.3rem}.sum .total{font-weight:700;font-size:1.15rem}.sum small{color:var(--muted)}.drawer .btn.primary{width:100%;margin-top:.7rem}
+.bar{height:.5rem;border-radius:.5rem;background:var(--soft);margin:.4rem 0 1.1rem;overflow:hidden}.bar i,.meter i{display:block;height:100%;border-radius:.5rem;background:var(--accent)}
+.meter{height:.6rem;min-width:5.5rem;border-radius:.5rem;background:var(--soft);overflow:hidden}
+#quizBody h2{font-size:2.1rem;margin-bottom:1.1rem}.opts{display:grid;gap:.6rem}.opt{min-height:3.25rem;text-align:left;padding:0 1.25rem;border-radius:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 1rem var(--sans);cursor:pointer;box-shadow:0 3px 0 var(--line);transition:.2s}
+.opt:hover{border-color:var(--accent)}.opt:active{transform:translateY(2px);box-shadow:none}.rec{width:70%;margin:0 auto .9rem;display:block;background:var(--soft);border-radius:1rem;padding:.9rem}.cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.1rem}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.875rem}th,td{padding:.75rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}thead th{font-family:var(--serif);font-size:1.25rem}tbody th{color:var(--muted);font-weight:500}
+.cmpbar{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:.75rem;padding:.6rem .7rem .6rem 1.4rem;border-radius:999px;font-weight:600;font-size:.875rem;white-space:nowrap}.cmpbar[hidden]{display:none}
+.mbar{display:none;position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom,0px));z-index:60;gap:.6rem;padding:.6rem;border-radius:999px}.mbar .btn{flex:1;padding:0 .75rem}
+.toast{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--navy);color:var(--navy-ink);padding:.75rem 1.4rem;border-radius:999px;font-size:.875rem;opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.cf{position:fixed;width:8px;height:12px;border-radius:2px;z-index:99;pointer-events:none}.fly{position:fixed;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--accent);z-index:99;pointer-events:none}
+.rev{padding:1.5rem;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),0 10px 22px rgba(29,37,64,.07);display:grid;gap:.6rem;align-content:start}.who{font-size:.875rem;color:var(--muted)}.ver{margin-left:.4rem;padding:.1rem .55rem;border-radius:999px;background:var(--soft);font-size:.6875rem;color:var(--text)}
+
+/* home.css: page sections for the homepage */
+.announce{background:var(--navy);color:var(--navy-ink);text-align:center;font-size:.8125rem;padding:.6rem 1rem}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem max(1.5rem,5vw);background:var(--bg);border-bottom:1px solid transparent;transition:.3s}
+.nav.stuck{border-color:var(--line);box-shadow:0 6px 20px rgba(29,37,64,.08)}
+.logo{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;font:700 1.75rem var(--serif);color:var(--text)}.logo .ic{color:var(--accent)}
+.links{display:flex;gap:1.9rem}.links a{font-size:.9375rem;font-weight:500;color:var(--muted);padding:.8rem 0;border-bottom:2px solid transparent;transition:.2s}.links a:hover,.links a.active{color:var(--text);border-color:var(--accent)}
+.actions{display:flex;align-items:center;gap:.4rem}.menu-btn{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px}.menu-btn span{width:22px;height:2px;background:var(--text);border-radius:2px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding:3.5rem max(1.5rem,5vw) 4.5rem;background:linear-gradient(120deg,var(--hero),var(--bg))}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.5rem);font-weight:600;letter-spacing:-.01em}.hero h1 em{color:var(--accent);font-style:italic}
+.lead{font-size:1.125rem;color:var(--muted);max-width:32rem;margin:1.4rem 0 1.9rem}.hero .cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.stats{display:flex;gap:2.2rem;list-style:none;padding:0;margin:2.4rem 0 0}.stats strong{display:block;font:600 1.75rem var(--serif)}.stats span{font-size:.8125rem;color:var(--muted)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin:-2.1rem max(1.5rem,5vw) 0;padding:1.6rem 1.9rem;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);position:relative}
+.trust div{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center}.trust .ic{grid-row:span 2;color:var(--accent)}.trust b{font-size:.9375rem}.trust span{font-size:.8125rem;color:var(--muted)}
+.band{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin:3.5rem max(1.5rem,5vw) 0;padding:1.75rem 2.25rem;border-radius:1.5rem;background:var(--soft);position:relative;box-shadow:inset 0 -3px 8px rgba(0,0,0,.07)}
+.band::after,.offer::after{content:"";position:absolute;inset:.6rem;border:2px dashed var(--gold);opacity:.55;border-radius:1.1rem;pointer-events:none}
+.band h2{font-size:clamp(1.6rem,3vw,2.2rem)}.band p{margin-top:.4rem;color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}.cat{background:var(--surface);border-radius:var(--r);padding:1.25rem 1.25rem 1.5rem;border:1px solid var(--line);transition:.3s;display:block}.cat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.cat svg{width:100%;background:var(--soft);border-radius:.9rem;padding:.9rem .6rem;margin-bottom:1rem}.cat h3{font-size:1.6rem}.cat p{margin-top:.25rem;color:var(--muted);font-size:.875rem}
+.layers-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}.layersvg{width:100%;background:var(--soft);border-radius:var(--r);padding:1.25rem}
+.ly{transition:transform .6s cubic-bezier(.3,.8,.3,1),filter .3s}.ex .ly[data-l="1"]{transform:translateY(-46px)}.ex .ly[data-l="3"]{transform:translateY(46px)}.ly.on{filter:drop-shadow(0 0 8px rgba(226,160,60,.9))}
+.layer-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}.lb{min-height:2.75rem;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 .875rem var(--sans);cursor:pointer}.lb.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#layerText{font-size:1.125rem;color:var(--muted);min-height:5.5rem}
+.offer{margin:5.25rem max(1.5rem,5vw) 0;padding:3.25rem;border-radius:1.75rem;position:relative;background:var(--navy);color:var(--navy-ink);display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 18px 36px rgba(29,37,64,.3)}
+.offer h2{font-size:clamp(2rem,4vw,3rem);font-weight:600}.offer p{margin-top:.75rem}.eyebrow.light{color:var(--gold)}.code{display:inline-block;padding:.1rem .75rem;border:1.5px dashed var(--gold);border-radius:.5rem;font-weight:600;color:#f3d9a8}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}.timer div{position:relative;background:linear-gradient(180deg,#323b66 0 50%,#252d52 50%);border-radius:.9rem;padding:1rem .25rem;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 10px rgba(0,0,0,.4)}
+.timer div::after{content:"";position:absolute;left:0;right:0;top:2.1rem;height:2px;background:rgba(0,0,0,.5)}.timer b{display:block;font:600 2.3rem var(--serif);line-height:1.1}.timer span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#d5dbef}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.news{margin:5.25rem max(1.5rem,5vw) 0;padding:3.5rem 1.5rem;text-align:center;background:var(--soft);border-radius:1.75rem;position:relative}.news h2{font-size:clamp(2rem,4vw,3rem)}.news p{color:var(--muted);margin:.6rem 0 1.5rem}
+.news form{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}.news input{min-height:2.75rem;width:min(23.75rem,100%);padding:0 1.4rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:400 .9375rem var(--sans)}
+footer{margin-top:5.25rem;background:var(--navy);color:var(--navy-ink);padding:3.75rem max(1.5rem,5vw) 1.75rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}.foot .logo{color:var(--navy-ink)}.foot p{color:#c3cbe3;max-width:17.5rem}
+.foot h4{margin:0 0 .9rem;font:600 .8125rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.foot div>a:not(.logo){display:block;padding:.7rem 0;color:#d5dbef}.foot div>a:hover{color:#fff}
+.copy{margin:2.5rem 0 0;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.14);font-size:.8125rem;color:#c3cbe3;text-align:center;max-width:none!important}
+/* hero scene: animated cartoon bedroom in a wooden frame */
+.hero-art{position:relative;display:block;aspect-ratio:4/3;padding:10px;border-radius:1.4rem;background:linear-gradient(135deg,#8a5a34,#4e3019 50%,#7d5030);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 22px 44px rgba(29,37,64,.3)}
+.hero-art::after{content:"";position:absolute;inset:10px;border-radius:14px;box-shadow:inset 0 0 36px rgba(0,0,0,.4);pointer-events:none}
+.scene{display:block;width:100%;height:100%;border-radius:14px}
+.scene-tools{position:absolute;right:1.4rem;bottom:1.4rem;z-index:2;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.scene-ctl{min-height:2.75rem;padding:0 1rem;border-radius:999px;border:1px solid rgba(0,0,0,.4);background:#f6efe2;color:#1d2540;font:600 .8125rem var(--sans);cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.35)}
+.star{animation:twinkle 2.6s ease-in-out infinite}.moon{animation:drift 14s ease-in-out infinite alternate}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+.curt{transform-box:fill-box;transform-origin:50% 0;animation:cl 6s ease-in-out infinite alternate}.curt.r{animation-name:cr;animation-duration:5s}
+.sash{transform-box:fill-box;transform-origin:0 50%;animation:swing 7s ease-in-out infinite alternate}.beam{animation:beam 6s ease-in-out infinite alternate}
+.walk{animation:walk 16s linear infinite}.bob{animation:bob .5s ease-in-out infinite alternate}
+.leg,.arm{transform-box:fill-box;transform-origin:50% 0;animation:leg .5s ease-in-out infinite alternate}.leg.b,.arm.a{animation-direction:alternate-reverse}
+.sleeper{opacity:0;animation:sleeper 16s linear infinite}.night{opacity:0;animation:night 16s linear infinite}.glow{animation:lamp 16s linear infinite}
+.zzs{animation:zzs 16s linear infinite}.zz{animation:rise 3s ease-in infinite}.zz:nth-child(2){animation-delay:1s}.zz:nth-child(3){animation-delay:2s}
+.breathe{transform-box:fill-box;transform-origin:50% 100%;animation:br 3.6s ease-in-out infinite alternate}.bird{animation:fly 9s linear infinite}.bird.b2{animation-duration:12s;animation-delay:-4s}
+.paused,.paused *,.offscreen,.offscreen *{animation-play-state:paused!important}
+@keyframes twinkle{50%{opacity:.2}}@keyframes drift{to{transform:translateY(8px)}}@keyframes sway{to{transform:rotate(2.5deg)}}@keyframes cl{to{transform:skewX(-2.5deg)}}@keyframes cr{to{transform:skewX(5deg) translateX(3px)}}
+@keyframes swing{to{transform:scaleX(.88)}}@keyframes beam{from{opacity:.45}to{opacity:1}}@keyframes fly{from{transform:translateX(-40px)}to{transform:translateX(170px)}}
+@keyframes walk{0%{opacity:0;transform:translateX(-70px)}1%{opacity:1}30%{opacity:1;transform:translateX(250px)}33%,99%{opacity:0;transform:translateX(250px)}100%{opacity:0;transform:translateX(-70px)}}
+@keyframes bob{to{transform:translateY(-4px)}}@keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes sleeper{0%,31%{opacity:0}35%,96%{opacity:1}100%{opacity:0}}@keyframes night{0%,36%{opacity:0}46%,94%{opacity:.5}100%{opacity:0}}
+@keyframes lamp{0%,36%{opacity:.9}40%,96%{opacity:0}100%{opacity:.9}}@keyframes zzs{0%,42%{opacity:0}48%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rise{from{transform:translateY(8px);opacity:0}30%{opacity:1}to{transform:translateY(-16px);opacity:0}}@keyframes br{to{transform:scaleY(1.07)}}
+@media (prefers-reduced-motion:reduce){.walk{display:none}.sleeper{opacity:1}.night{opacity:.45}.glow{opacity:0}.scene-tools .pausebtn{display:none}}
+/* stub pages */
+.stub{min-height:60vh;display:grid;place-content:center;text-align:center;gap:1rem;padding:5rem 1.5rem}.stub h1{font-size:clamp(2.2rem,5vw,3.5rem)}.stub p{color:var(--muted);max-width:34rem;margin:0 auto}
+/* responsive */
+@media (max-width:1000px){.grid,.cats{grid-template-columns:repeat(2,1fr)}.hero,.layers-wrap,.offer{grid-template-columns:1fr}.hero-art{max-width:35rem;margin:0 auto;width:100%}.trust{grid-template-columns:repeat(2,1fr)}.revs{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.menu-btn{display:flex}.links{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);padding:.5rem 1.5rem 1rem;border-bottom:1px solid var(--line);display:none}.links.open{display:flex}.links a{padding:.8rem 0}
+.mbar{display:flex}.toast{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}footer{padding-bottom:7rem}.cmpbar{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));max-width:94vw;padding-left:1rem;font-size:.75rem}
+.revs{grid-template-columns:1fr}.offer{padding:2rem 1.4rem}.stats{gap:1.4rem}.trust{margin-inline:1rem;padding:1.25rem}.section{padding-top:4rem}.head.row{flex-direction:column;align-items:start}.band{padding:1.5rem}}
+@media (max-width:520px){.grid,.cats,.trust,.foot{grid-template-columns:1fr}.timer b{font-size:1.8rem}}
+
+.mobile-only{display:none}.link{display:inline-block;padding:.7rem 0}
+@media (max-width:560px){.actions>a[data-stub]{display:none}.links .mobile-only{display:block}.logo{font-size:1.5rem}.nav{gap:.5rem}}
+
+@media (max-width:760px){.hero-art{aspect-ratio:auto}.scene{height:auto;aspect-ratio:4/3}.scene-tools{position:static;margin-top:.7rem;justify-content:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><pattern id="quilt" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H26M0 0V26" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" fill="none"/></pattern>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<linearGradient id="pillow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ddd5c4"/></linearGradient></defs>
+<symbol id="mattress" viewBox="0 0 400 240"><ellipse cx="200" cy="218" rx="170" ry="14" fill="#000" opacity=".16"/><rect x="40" y="52" width="130" height="46" rx="23" fill="url(#pillow)"/><rect x="230" y="52" width="130" height="46" rx="23" fill="url(#pillow)"/><rect x="30" y="150" width="340" height="52" rx="16" style="fill:var(--l3)"/><rect x="22" y="112" width="356" height="52" rx="20" style="fill:var(--l2)"/><rect x="30" y="80" width="340" height="50" rx="22" style="fill:var(--l1)"/><rect x="30" y="80" width="340" height="50" rx="22" fill="url(#quilt)"/><rect x="22" y="80" width="356" height="122" rx="22" fill="url(#sheen)"/><path d="M52 105h296" stroke="#fff" stroke-opacity=".6" stroke-dasharray="6 6" stroke-width="2" fill="none"/><path d="M26 130h348" stroke="#000" stroke-opacity=".18" stroke-width="2" fill="none"/><g fill="#000" fill-opacity=".28"><circle cx="110" cy="105" r="3"/><circle cx="200" cy="105" r="3"/><circle cx="290" cy="105" r="3"/></g></symbol>
+<symbol id="mat-memory" viewBox="0 0 400 240"><use href="#mattress"/><path d="M44 92q14-7 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/></symbol>
+<symbol id="mat-ortho" viewBox="0 0 400 240"><use href="#mattress"/><rect x="140" y="84" width="120" height="42" rx="14" fill="#000" opacity=".14"/><path d="M110 84v42M180 84v42M220 84v42M290 84v42" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></symbol>
+<symbol id="mat-spring" viewBox="0 0 400 240"><use href="#mattress"/><rect x="236" y="116" width="124" height="44" rx="8" fill="#181d33" opacity=".92"/><path d="M246 152l9-28 9 28 9-28 9 28 9-28 9 28 9-28 9 28 9-28 9 28 9-28 9 28" stroke="#d5dbec" stroke-width="2.2" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="mat-latex" viewBox="0 0 400 240"><use href="#mattress"/><g fill="#000" fill-opacity=".22"><circle cx="52" cy="140" r="2.4"/><circle cx="74" cy="152" r="2.4"/><circle cx="96" cy="140" r="2.4"/><circle cx="118" cy="152" r="2.4"/><circle cx="140" cy="140" r="2.4"/><circle cx="162" cy="152" r="2.4"/><circle cx="184" cy="140" r="2.4"/><circle cx="206" cy="152" r="2.4"/><circle cx="228" cy="140" r="2.4"/><circle cx="250" cy="152" r="2.4"/><circle cx="272" cy="140" r="2.4"/><circle cx="294" cy="152" r="2.4"/><circle cx="316" cy="140" r="2.4"/><circle cx="338" cy="152" r="2.4"/></g></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 8H6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+
+</svg>
+
+<div class="announce" data-i18n="sample_note">Demo store: products, prices and reviews are sample data.</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="Lunara Sleep home"><svg class="ic" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>Lunara</a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="index.html" class="active" data-i18n="nav_home">Home</a>
+    <a href="shop.html" data-stub data-i18n="nav_shop">Shop</a>
+    <a href="#featured" data-i18n="nav_best">Bestsellers</a>
+    <a href="#quiz" class="quiz-open" data-i18n="nav_quiz">Sleep Quiz</a>
+    <a href="about.html" data-stub data-i18n="nav_about">About</a>
+    <a href="contact.html" data-stub data-i18n="nav_contact">Contact</a>
+    <a href="wishlist.html" class="mobile-only" data-stub data-i18n="nav_wish">Wishlist</a>
+    <a href="login.html" class="mobile-only" data-stub data-i18n="nav_account">Account</a>
+  </nav>
+  <div class="actions">
+    <button class="pill-btn" id="langBtn" type="button" data-i18n-attr="aria-label:lang_aria" aria-label="Switch language">हिं</button>
+    <button class="pill-btn" id="themeBtn" type="button" data-i18n-attr="aria-label:theme_aria" aria-label="Switch between light and dark theme"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    <a href="wishlist.html" class="pill-btn" data-stub aria-label="Wishlist"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-heart"/></svg><span class="count" id="wishCount" hidden>0</span></a>
+    <a href="cart.html" class="pill-btn" id="cartBtn" aria-label="Cart"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-cart"/></svg><span class="count" id="cartCount" hidden>0</span></a>
+    <a href="login.html" class="pill-btn" data-stub aria-label="Account"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-user"/></svg></a>
+    <button class="pill-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">The Autumn Sleep Collection</p>
+    <h1>Sleep the way it was <em>meant</em> to feel.</h1>
+    <p class="lead" data-i18n="lead">Handcrafted memory foam, orthopedic, spring and latex mattresses, engineered for deeper rest and tested for 100 nights at home.</p>
+    <div class="cta"><a class="btn primary" href="shop.html" data-stub data-i18n="cta1">Shop mattresses</a><a class="btn ghost" href="#featured" data-i18n="cta2">View bestsellers</a></div>
+    <ul class="stats"><li><strong>4.8★</strong><span>sample rating</span></li><li><strong>10 yrs</strong><span>warranty</span></li><li><strong>100</strong><span>night trial</span></li></ul>
+  </div>
+  <div class="hero-art" id="scene">
+    <svg class="scene" viewBox="0 0 640 480" role="img" aria-label="Animated cartoon bedroom: a person walks in, gets into bed and falls asleep while stars twinkle outside the open window">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e8d6"/><stop offset="1" stop-color="#e3cfb3"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98550"/><stop offset="1" stop-color="#7f5129"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk1,#080c28)"/><stop offset="1" style="stop-color:var(--sk2,#2d3a78)"/></linearGradient>
+        <linearGradient id="curt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f5a63"/><stop offset=".5" stop-color="#4b8590"/><stop offset="1" stop-color="#2f5a63"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#4e3019"/></linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6" stop-opacity=".45"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="duvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2fc"/><stop offset="1" stop-color="#b9c5e8"/></linearGradient>
+        <clipPath id="winClip"><rect x="84" y="64" width="202" height="192"/></clipPath>
+      </defs>
+      <rect width="640" height="350" fill="url(#wall)"/><rect y="340" width="640" height="12" fill="#dcc7a6"/><rect y="352" width="640" height="128" fill="url(#floor)"/>
+      <path d="M0 392H640M0 430H640M120 352L60 480M300 352L270 480M480 352L490 480" stroke="#000" stroke-opacity=".12" fill="none"/>
+      <g clip-path="url(#winClip)">
+        <rect x="84" y="64" width="202" height="192" fill="url(#sky)"/>
+        <g class="stars" fill="#fff"><circle class="star" cx="130" cy="84" r="1.6"/><circle class="star" style="animation-delay:.6s" cx="170" cy="104" r="1.2"/><circle class="star" style="animation-delay:1.2s" cx="205" cy="80" r="1.8"/><circle class="star" style="animation-delay:.3s" cx="150" cy="130" r="1.2"/><circle class="star" style="animation-delay:1.8s" cx="190" cy="140" r="1.6"/><circle class="star" style="animation-delay:.9s" cx="262" cy="82" r="1.4"/><circle class="star" style="animation-delay:2.1s" cx="110" cy="112" r="1.3"/><circle class="star" style="animation-delay:1.5s" cx="272" cy="150" r="1.5"/><circle class="star" style="animation-delay:.2s" cx="236" cy="168" r="1.2"/></g>
+        <g class="moon"><circle cx="236" cy="112" r="38" fill="#fff6d6" opacity=".16"/><circle cx="236" cy="112" r="22" fill="#fff3c4"/><circle cx="229" cy="106" r="4" fill="#e8dca8"/><circle cx="243" cy="119" r="3" fill="#e8dca8"/></g>
+        <g class="sun" style="opacity:0"><circle cx="236" cy="150" r="42" fill="#ffd36e" opacity=".25"/><circle cx="236" cy="150" r="22" fill="#ffd36e"/></g><g class="birds" style="opacity:0" fill="none" stroke="#1d2540" stroke-width="1.6" stroke-linecap="round"><path class="bird" d="M120 100q5-6 10 0q5-6 10 0"/><path class="bird b2" d="M160 124q4-5 8 0q4-5 8 0"/></g><path d="M84 238Q150 214 210 232T286 226V256H84Z" fill="#101a45"/>
+        <g transform="translate(122 252)"><g class="tree"><rect x="-3" y="-10" width="6" height="12" fill="#0a1a2a"/><polygon points="0,-72 -20,-34 20,-34" fill="#0d3a3c"/><polygon points="0,-54 -24,-14 24,-14" fill="#0f4a46"/></g></g>
+        <g transform="translate(176 254) scale(.8)"><g class="tree" style="animation-delay:-2s"><rect x="-3" y="-10" width="6" height="12" fill="#0a1a2a"/><polygon points="0,-72 -20,-34 20,-34" fill="#0d3a3c"/><polygon points="0,-54 -24,-14 24,-14" fill="#0f4a46"/></g></g>
+        <g transform="translate(252 252) scale(1.1)"><g class="tree" style="animation-delay:-1s"><rect x="-3" y="-10" width="6" height="12" fill="#0a1a2a"/><polygon points="0,-72 -20,-34 20,-34" fill="#0d3a3c"/><polygon points="0,-54 -24,-14 24,-14" fill="#0f4a46"/></g></g>
+      </g>
+      <rect x="74" y="54" width="222" height="212" rx="6" fill="none" stroke="url(#wood)" stroke-width="12"/>
+      <path d="M185 64V256M84 160H185" stroke="#6b4426" stroke-width="5"/><polygon points="96,70 150,70 96,150" fill="#fff" opacity=".12"/>
+      <g class="sash"><polygon points="286,60 322,78 322,244 286,262" fill="#bfe3ff" fill-opacity=".22" stroke="#6b4426" stroke-width="6" stroke-linejoin="round"/></g>
+      <rect x="62" y="264" width="248" height="14" rx="3" fill="url(#wood)"/>
+      <rect x="30" y="30" width="312" height="9" rx="4.5" fill="#8b6b3d"/><circle cx="30" cy="34.5" r="7" fill="#c9a24e"/><circle cx="342" cy="34.5" r="7" fill="#c9a24e"/>
+      <g class="curt"><path d="M44 40H118V300Q104 310 92 300Q78 310 66 300Q54 310 44 300Z" fill="url(#curt)"/><path d="M58 40V300M72 40V302M86 40V300M100 40V302" stroke="#000" stroke-opacity=".18"/></g>
+      <g class="curt r"><path d="M262 40H336V300Q322 310 310 300Q298 310 286 300Q274 310 262 300Z" fill="url(#curt)"/><path d="M276 40V300M290 40V302M304 40V300M318 40V302" stroke="#000" stroke-opacity=".18"/></g>
+      <g><rect x="400" y="86" width="96" height="76" rx="4" fill="url(#wood)"/><rect x="408" y="94" width="80" height="60" fill="#14214a"/><circle cx="470" cy="112" r="9" fill="#fff3c4"/><path d="M408 154Q440 128 488 150V154Z" fill="#0f4a46"/></g>
+      <g class="nightfx"><polygon class="beam" points="100,278 290,278 470,446 250,446" fill="url(#beam)"/></g>
+      <rect x="304" y="246" width="30" height="178" rx="8" fill="url(#wood)"/><rect x="304" y="398" width="294" height="22" rx="5" fill="url(#wood)"/><rect x="312" y="418" width="10" height="18" fill="#4e3019"/><rect x="580" y="418" width="10" height="18" fill="#4e3019"/><rect x="584" y="352" width="14" height="68" rx="5" fill="url(#wood)"/>
+      <g style="--l1:#e8dccb;--l2:#c9a574;--l3:#2b3558"><use href="#mat-memory" x="320" y="272" width="260" height="156"/></g>
+      <rect x="602" y="380" width="38" height="56" rx="4" fill="url(#wood)"/><rect x="610" y="394" width="22" height="3" fill="#000" opacity=".25"/><rect x="617" y="368" width="8" height="12" fill="#8b6b3d"/><polygon points="604,334 638,334 632,368 610,368" fill="#f2c874"/><g class="lampfx"><circle class="glow" cx="621" cy="352" r="70" fill="url(#glow)" opacity=".9"/></g>
+      <g class="nightfx"><path class="night" fill-rule="evenodd" fill="#050818" d="M0 0H640V480H0ZM84 64H286V256H84Z"/></g>
+      <g class="sleeper"><g class="breathe"><path d="M404 326C404 300 430 294 470 296L556 300C572 302 576 318 572 336L404 338Z" fill="url(#duvet)"/><path d="M440 297V337M480 297V337M520 299V337" stroke="#8fa0d6" stroke-opacity=".6" stroke-width="3"/></g><circle cx="388" cy="308" r="15" fill="#f2c9a5"/><path d="M373 306Q374 290 390 292Q404 294 402 304Q392 298 380 308Z" fill="#3b2a20"/><path d="M381 311q3 2 6 0M392 311q3 2 6 0" stroke="#3b2a20" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="414" cy="322" r="6.5" fill="#f2c9a5"/>
+        <g class="zzs" fill="#4c63b6" font-family="Georgia, serif" font-weight="700"><text class="zz" x="404" y="284" font-size="14">z</text><text class="zz" x="420" y="266" font-size="18">z</text><text class="zz" x="440" y="244" font-size="22">z</text></g></g>
+      <g class="walk"><g class="bob"><ellipse cx="0" cy="430" rx="22" ry="5" fill="#000" opacity=".2"/><rect class="leg a" x="-12" y="378" width="11" height="50" rx="5" fill="#3a4a8f"/><rect class="leg b" x="1" y="378" width="11" height="50" rx="5" fill="#3a4a8f"/><rect class="arm a" x="-23" y="338" width="9" height="36" rx="4" fill="#4c63b6"/><rect class="arm b" x="14" y="338" width="9" height="36" rx="4" fill="#4c63b6"/><rect x="-15" y="334" width="30" height="48" rx="10" fill="#5b73c9"/><circle cx="0" cy="316" r="16" fill="#f2c9a5"/><path d="M-16 314Q-15 296 0 297Q16 296 16 314Q6 306 -16 314Z" fill="#3b2a20"/><circle cx="-5" cy="318" r="1.6" fill="#3b2a20"/><circle cx="6" cy="318" r="1.6" fill="#3b2a20"/></g></g>
+    </svg>
+    <div class="scene-tools"><button class="scene-ctl" id="dayBtn" type="button">Switch to day</button><button class="scene-ctl pausebtn" id="sceneCtl" type="button" aria-pressed="false">Pause scene</button></div>
+  </div>
+</section>
+
+<section class="trust">
+  <div><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#i-truck"/></svg><b>Free delivery</b><span>and setup in 3–5 days</span></div>
+  <div><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#i-moon"/></svg><b>100-night trial</b><span>free returns, no questions</span></div>
+  <div><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#i-shield"/></svg><b>10-year warranty</b><span>on every mattress</span></div>
+  <div><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#i-card"/></svg><b>No-cost EMI</b><span>from ₹1,999 a month</span></div>
+</section>
+
+<section class="band reveal"><div><h2 data-i18n="quizBand">Not sure which one fits? Find your mattress in 30 seconds.</h2><p data-i18n="quizBandP">Answer 4 quick questions about how you sleep.</p></div><button class="btn primary quiz-open" type="button" data-i18n="quizBtn">Start the sleep quiz</button></section>
+
+<section class="section">
+  <div class="head reveal"><p class="eyebrow">Shop by type</p><h2 data-i18n="h_cats">Find your perfect feel</h2></div>
+  <div class="cats reveal">
+    <a class="cat" data-stub href="shop.html?type=memory"><svg viewBox="0 0 400 240" aria-hidden="true" style="--l1:#e8dccb;--l2:#c9a574;--l3:#2b3558"><use href="#mat-memory"/></svg><h3>Memory Foam</h3><p>Pressure-relieving comfort</p></a>
+    <a class="cat" data-stub href="shop.html?type=orthopedic"><svg viewBox="0 0 400 240" aria-hidden="true" style="--l1:#cfd8e8;--l2:#7f94bd;--l3:#232d4d"><use href="#mat-ortho"/></svg><h3>Orthopedic</h3><p>Firm back and spine support</p></a>
+    <a class="cat" data-stub href="shop.html?type=spring"><svg viewBox="0 0 400 240" aria-hidden="true" style="--l1:#dfd3d0;--l2:#b9776d;--l3:#3a2730"><use href="#mat-spring"/></svg><h3>Pocket Spring</h3><p>Bouncy, breathable sleep</p></a>
+    <a class="cat" data-stub href="shop.html?type=latex"><svg viewBox="0 0 400 240" aria-hidden="true" style="--l1:#d5dfd0;--l2:#8aa583;--l3:#26362b"><use href="#mat-latex"/></svg><h3>Natural Latex</h3><p>Eco-friendly and cool</p></a>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="head row reveal"><div><p class="eyebrow">Bestsellers</p><h2 data-i18n="h_best">Loved by sleepers</h2></div><a class="link" data-stub href="shop.html" data-i18n="view_all">View all products →</a></div>
+  <div class="grid reveal" id="featuredGrid"><!--GRID--><article class="card" data-id="1"><div class="card-media"><span class="badge">Bestseller</span>
+<button class="wish-btn" data-id="1" aria-pressed="false" aria-label="Save Cloud Comfort Memory Foam to wishlist"><svg width="20" height="20" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<a class="card-link" data-stub href="product.html?id=1" tabindex="-1" aria-hidden="true"><svg class="mat" viewBox="0 0 400 240" aria-hidden="true" style="--l1:#e8dccb;--l2:#c9a574;--l3:#2b3558"><use href="#mat-memory"/></svg></a>
+<div class="swatches" role="group" aria-label="Cover colour"><button class="sw on" data-pal="0" data-id="1" aria-pressed="true" aria-label="Ivory &amp; Bronze" style="--c:#c9a574"></button><button class="sw" data-pal="1" data-id="1" aria-pressed="false" aria-label="Mist Blue" style="--c:#7f94bd"></button><button class="sw" data-pal="2" data-id="1" aria-pressed="false" aria-label="Sage" style="--c:#8aa583"></button><button class="sw" data-pal="3" data-id="1" aria-pressed="false" aria-label="Rose" style="--c:#b9776d"></button></div></div>
+<div class="card-body"><p class="type">Memory Foam</p><h3><a data-stub href="product.html?id=1">Cloud Comfort Memory Foam</a></h3>
+<p class="rate">★ 4.8 <span>(312 reviews)</span></p>
+<p class="price"><b>₹24,999</b><s>₹34,999</s><em>29% off</em></p>
+<p class="night-cost">About ₹7 a night over the 10-year warranty</p>
+<div class="card-tools"><label class="sr" for="size1">Size</label><select class="size" id="size1" data-id="1"><option value="single">Single (72 × 36 in)</option><option value="double">Double (72 × 48 in)</option><option value="queen" selected>Queen (78 × 60 in)</option><option value="king">King (78 × 72 in)</option></select>
+<label class="cmp"><input type="checkbox" data-cmp="1"> Compare</label></div>
+<button class="btn primary add-btn" data-id="1">Add to cart</button></div></article>
+<article class="card" data-id="2"><div class="card-media"><span class="badge">Editor’s pick</span>
+<button class="wish-btn" data-id="2" aria-pressed="false" aria-label="Save SpineCare Orthopedic Pro to wishlist"><svg width="20" height="20" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<a class="card-link" data-stub href="product.html?id=2" tabindex="-1" aria-hidden="true"><svg class="mat" viewBox="0 0 400 240" aria-hidden="true" style="--l1:#cfd8e8;--l2:#7f94bd;--l3:#232d4d"><use href="#mat-ortho"/></svg></a>
+<div class="swatches" role="group" aria-label="Cover colour"><button class="sw" data-pal="0" data-id="2" aria-pressed="false" aria-label="Ivory &amp; Bronze" style="--c:#c9a574"></button><button class="sw on" data-pal="1" data-id="2" aria-pressed="true" aria-label="Mist Blue" style="--c:#7f94bd"></button><button class="sw" data-pal="2" data-id="2" aria-pressed="false" aria-label="Sage" style="--c:#8aa583"></button><button class="sw" data-pal="3" data-id="2" aria-pressed="false" aria-label="Rose" style="--c:#b9776d"></button></div></div>
+<div class="card-body"><p class="type">Orthopedic</p><h3><a data-stub href="product.html?id=2">SpineCare Orthopedic Pro</a></h3>
+<p class="rate">★ 4.7 <span>(208 reviews)</span></p>
+<p class="price"><b>₹29,999</b><s>₹39,999</s><em>25% off</em></p>
+<p class="night-cost">About ₹8 a night over the 10-year warranty</p>
+<div class="card-tools"><label class="sr" for="size2">Size</label><select class="size" id="size2" data-id="2"><option value="single">Single (72 × 36 in)</option><option value="double">Double (72 × 48 in)</option><option value="queen" selected>Queen (78 × 60 in)</option><option value="king">King (78 × 72 in)</option></select>
+<label class="cmp"><input type="checkbox" data-cmp="2"> Compare</label></div>
+<button class="btn primary add-btn" data-id="2">Add to cart</button></div></article>
+<article class="card" data-id="3"><div class="card-media"><span class="badge">Value</span>
+<button class="wish-btn" data-id="3" aria-pressed="false" aria-label="Save Aura Pocket Spring Deluxe to wishlist"><svg width="20" height="20" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<a class="card-link" data-stub href="product.html?id=3" tabindex="-1" aria-hidden="true"><svg class="mat" viewBox="0 0 400 240" aria-hidden="true" style="--l1:#dfd3d0;--l2:#b9776d;--l3:#3a2730"><use href="#mat-spring"/></svg></a>
+<div class="swatches" role="group" aria-label="Cover colour"><button class="sw" data-pal="0" data-id="3" aria-pressed="false" aria-label="Ivory &amp; Bronze" style="--c:#c9a574"></button><button class="sw" data-pal="1" data-id="3" aria-pressed="false" aria-label="Mist Blue" style="--c:#7f94bd"></button><button class="sw" data-pal="2" data-id="3" aria-pressed="false" aria-label="Sage" style="--c:#8aa583"></button><button class="sw on" data-pal="3" data-id="3" aria-pressed="true" aria-label="Rose" style="--c:#b9776d"></button></div></div>
+<div class="card-body"><p class="type">Pocket Spring</p><h3><a data-stub href="product.html?id=3">Aura Pocket Spring Deluxe</a></h3>
+<p class="rate">★ 4.6 <span>(154 reviews)</span></p>
+<p class="price"><b>₹21,999</b><s>₹29,999</s><em>27% off</em></p>
+<p class="night-cost">About ₹6 a night over the 10-year warranty</p>
+<div class="card-tools"><label class="sr" for="size3">Size</label><select class="size" id="size3" data-id="3"><option value="single">Single (72 × 36 in)</option><option value="double">Double (72 × 48 in)</option><option value="queen" selected>Queen (78 × 60 in)</option><option value="king">King (78 × 72 in)</option></select>
+<label class="cmp"><input type="checkbox" data-cmp="3"> Compare</label></div>
+<button class="btn primary add-btn" data-id="3">Add to cart</button></div></article>
+<article class="card" data-id="4"><div class="card-media"><span class="badge">New</span>
+<button class="wish-btn" data-id="4" aria-pressed="false" aria-label="Save Verde Natural Latex to wishlist"><svg width="20" height="20" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<a class="card-link" data-stub href="product.html?id=4" tabindex="-1" aria-hidden="true"><svg class="mat" viewBox="0 0 400 240" aria-hidden="true" style="--l1:#d5dfd0;--l2:#8aa583;--l3:#26362b"><use href="#mat-latex"/></svg></a>
+<div class="swatches" role="group" aria-label="Cover colour"><button class="sw" data-pal="0" data-id="4" aria-pressed="false" aria-label="Ivory &amp; Bronze" style="--c:#c9a574"></button><button class="sw" data-pal="1" data-id="4" aria-pressed="false" aria-label="Mist Blue" style="--c:#7f94bd"></button><button class="sw on" data-pal="2" data-id="4" aria-pressed="true" aria-label="Sage" style="--c:#8aa583"></button><button class="sw" data-pal="3" data-id="4" aria-pressed="false" aria-label="Rose" style="--c:#b9776d"></button></div></div>
+<div class="card-body"><p class="type">Natural Latex</p><h3><a data-stub href="product.html?id=4">Verde Natural Latex</a></h3>
+<p class="rate">★ 4.9 <span>(97 reviews)</span></p>
+<p class="price"><b>₹34,999</b><s>₹44,999</s><em>22% off</em></p>
+<p class="night-cost">About ₹10 a night over the 10-year warranty</p>
+<div class="card-tools"><label class="sr" for="size4">Size</label><select class="size" id="size4" data-id="4"><option value="single">Single (72 × 36 in)</option><option value="double">Double (72 × 48 in)</option><option value="queen" selected>Queen (78 × 60 in)</option><option value="king">King (78 × 72 in)</option></select>
+<label class="cmp"><input type="checkbox" data-cmp="4"> Compare</label></div>
+<button class="btn primary add-btn" data-id="4">Add to cart</button></div></article><!--/GRID--></div>
+</section>
+
+<section class="section" id="layers">
+  <div class="head reveal"><p class="eyebrow">Inside every mattress</p><h2 data-i18n="h_layers">See what’s inside</h2></div>
+  <div class="layers-wrap reveal">
+    <svg class="layersvg" id="layerSvg" viewBox="0 0 400 290" role="img" aria-label="Exploded view of the three mattress layers" style="--l1:#e8dccb;--l2:#c9a574;--l3:#2b3558">
+      <ellipse cx="200" cy="272" rx="160" ry="11" fill="#000" opacity=".16"/>
+      <g class="ly" data-l="3"><rect x="30" y="188" width="340" height="58" rx="16" style="fill:var(--l3)"/><rect x="30" y="188" width="340" height="58" rx="16" fill="url(#sheen)"/></g>
+      <g class="ly" data-l="2"><rect x="22" y="128" width="356" height="54" rx="20" style="fill:var(--l2)"/><rect x="22" y="128" width="356" height="54" rx="20" fill="url(#sheen)"/></g>
+      <g class="ly" data-l="1"><rect x="30" y="70" width="340" height="52" rx="22" style="fill:var(--l1)"/><rect x="30" y="70" width="340" height="52" rx="22" fill="url(#quilt)"/><rect x="30" y="70" width="340" height="52" rx="22" fill="url(#sheen)"/><path d="M52 96h296" stroke="#fff" stroke-opacity=".6" stroke-dasharray="6 6" stroke-width="2"/></g>
+    </svg>
+    <div class="layer-info">
+      <div class="layer-btns"><button class="lb on" data-l="1" type="button" data-i18n="layer1">Cooling cover</button><button class="lb" data-l="2" type="button" data-i18n="layer2">Comfort layer</button><button class="lb" data-l="3" type="button" data-i18n="layer3">Support core</button></div>
+      <p id="layerText" aria-live="polite"></p><button class="btn ghost" id="explode" type="button" data-i18n="explode">Explode layers</button>
+    </div>
+  </div>
+</section>
+
+<section class="offer reveal">
+  <div><p class="eyebrow light" data-i18n="sale">Festive Sleep Sale</p><h2 data-i18n="h_offer">Save up to 29%, ends this month</h2><p><span data-i18n="offer_p">Add code SLEEP10 in your cart for 10% more off.</span></p></div>
+  <div class="timer" role="timer" aria-label="Time left in the sale"><div><b id="tD">00</b><span data-i18n="d">Days</span></div><div><b id="tH">00</b><span data-i18n="h">Hours</span></div><div><b id="tM">00</b><span data-i18n="m">Mins</span></div><div><b id="tS">00</b><span data-i18n="s">Secs</span></div></div>
+</section>
+
+<section class="section">
+  <div class="head reveal"><p class="eyebrow" data-i18n="rev_note">Sample reviews for this demo</p><h2 data-i18n="h_rev">Real sleep, real feedback</h2></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter reviews"><!--CHIPS--><button class="chip on" data-tag="All" aria-pressed="true">All</button><button class="chip" data-tag="Side sleeper" aria-pressed="false">Side sleeper</button><button class="chip" data-tag="Back pain" aria-pressed="false">Back pain</button><button class="chip" data-tag="Hot sleeper" aria-pressed="false">Hot sleeper</button><button class="chip" data-tag="Back sleeper" aria-pressed="false">Back sleeper</button><!--/CHIPS--></div>
+  <div class="revs" id="reviewList" aria-live="polite"><!--REVIEWS--><article class="rev"><p class="rate" aria-label="5 out of 5">★★★★★</p><p>“My morning back stiffness is gone within two weeks. Firm in the right places.”</p><p class="who"><b>Rohit M.</b>, Pune <span class="ver">Sample review</span></p></article><article class="rev"><p class="rate" aria-label="5 out of 5">★★★★★</p><p>“Finally a mattress that stays cool in summer. The cover feels lovely.”</p><p class="who"><b>Anita S.</b>, Jaipur <span class="ver">Sample review</span></p></article><article class="rev"><p class="rate" aria-label="4 out of 5">★★★★☆</p><p>“Great support for my lower back. Delivery and setup took only a day.”</p><p class="who"><b>Karan P.</b>, Delhi <span class="ver">Sample review</span></p></article><article class="rev"><p class="rate" aria-label="5 out of 5">★★★★★</p><p>“Shoulder pain is much better. The memory foam hugs without feeling stuck.”</p><p class="who"><b>Meera K.</b>, Bengaluru <span class="ver">Sample review</span></p></article><article class="rev"><p class="rate" aria-label="4 out of 5">★★★★☆</p><p>“Breathable and bouncy. Good value for the price.”</p><p class="who"><b>Imran A.</b>, Lucknow <span class="ver">Sample review</span></p></article><article class="rev"><p class="rate" aria-label="5 out of 5">★★★★★</p><p>“Used the 100-night trial and kept it on night three. Easy decision.”</p><p class="who"><b>Neha T.</b>, Mumbai <span class="ver">Sample review</span></p></article><!--/REVIEWS--></div>
+</section>
+
+<section class="news reveal">
+  <h2 data-i18n="news_h">Join the Lunara sleep club</h2><p data-i18n="news_p">Sleep tips and early access to sales. No spam.</p>
+  <form id="newsForm"><label class="sr" for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required><button class="btn primary" type="submit" data-i18n="subscribe">Subscribe</button></form>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><a class="logo" href="index.html"><svg class="ic" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>Lunara</a><p>Premium mattresses designed for deeper sleep.</p></div>
+    <div><h4>Shop</h4><a data-stub href="shop.html">Memory Foam</a><a data-stub href="shop.html">Orthopedic</a><a data-stub href="shop.html">Pocket Spring</a><a data-stub href="shop.html">Natural Latex</a></div>
+    <div><h4>Company</h4><a data-stub href="about.html">About us</a><a data-stub href="contact.html">Contact us</a><a data-stub href="login.html">Login</a><a data-stub href="register.html">Register</a></div>
+    <div><h4>Help</h4><a data-stub href="how-it-works.html">How the trial works</a><a data-stub href="how-it-works.html">Delivery &amp; EMI</a><a data-stub href="how-it-works.html">FAQ</a></div>
+  </div>
+  <p class="copy">© 2026 Lunara Sleep. <span data-i18n="sample_note">Demo store: products, prices and reviews are sample data.</span></p>
+</footer>
+
+<dialog class="drawer glass" id="drawer" aria-labelledby="drawerTitle"><div class="drawer-in" style="display:flex;flex-direction:column;height:100%;padding:1.5rem">
+  <div class="drawer-head"><h2 id="drawerTitle" data-i18n="cart">Your cart</h2><button class="x" id="drawerClose" type="button" data-i18n-attr="aria-label:close" aria-label="Close">×</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <form class="coupon" id="couponForm"><label class="sr" for="couponIn">Coupon code</label><input id="couponIn" data-i18n-attr="placeholder:coupon_ph" placeholder="Coupon code" autocomplete="off"><button class="btn ghost" type="submit" data-i18n="apply">Apply</button></form>
+  <p class="coupon-msg" id="couponMsg" role="status"></p>
+  <div class="sum"><p><span data-i18n="subtotal">Subtotal</span><b id="sumSub">₹0</b></p><p id="sumDiscRow" hidden><span data-i18n="discount">Discount</span><b id="sumDisc">₹0</b></p><p class="total"><span data-i18n="total">Total</span><span id="sumTotal">₹0</span></p><small data-i18n="free_delivery">Free delivery and setup. Taxes included.</small></div>
+  <a class="btn primary" href="checkout.html" data-stub data-i18n="checkout">Checkout</a>
+</div></dialog>
+<dialog class="modal glass" id="quiz" aria-labelledby="quizTitle"><button class="x" data-close type="button" data-i18n-attr="aria-label:close" aria-label="Close">×</button><div id="quizBody"></div></dialog>
+<dialog class="modal glass wide" id="cmpDlg" aria-labelledby="cmpTitle"><button class="x" data-close type="button" data-i18n-attr="aria-label:close" aria-label="Close">×</button><div id="cmpBody"></div></dialog>
+<div class="cmpbar glass" id="cmpBar" hidden><span id="cmpText" role="status"></span><button class="btn primary" id="cmpGo" type="button" data-i18n="compare_now">Compare now</button><button class="btn ghost" id="cmpClear" type="button" data-i18n="clear">Clear</button></div>
+<div class="mbar glass"><button class="btn primary quiz-open" type="button" data-i18n="find_mine">Find my mattress</button><button class="btn ghost" id="barCart" type="button">Cart (<span id="barCount">0</span>)</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.LUNARA_PREVIEW=true;
+/* data.js: sample catalogue. Replace with real data / photos later. */
+(function (g) {
+  const L = (g.Lunara = g.Lunara || {});
+  L.PALETTES = [
+    { name: "Ivory & Bronze", c: ["#e8dccb", "#c9a574", "#2b3558"] },
+    { name: "Mist Blue", c: ["#cfd8e8", "#7f94bd", "#232d4d"] },
+    { name: "Sage", c: ["#d5dfd0", "#8aa583", "#26362b"] },
+    { name: "Rose", c: ["#dfd3d0", "#b9776d", "#3a2730"] }
+  ];
+  // price is for a Queen size; other sizes use the multiplier
+  L.SIZES = [
+    { id: "single", label: "Single", dim: "72 × 36 in", mult: 0.75 },
+    { id: "double", label: "Double", dim: "72 × 48 in", mult: 0.88 },
+    { id: "queen", label: "Queen", dim: "78 × 60 in", mult: 1 },
+    { id: "king", label: "King", dim: "78 × 72 in", mult: 1.2 }
+  ];
+  L.PRODUCTS = [
+    { id: 1, name: "Cloud Comfort Memory Foam", type: "Memory Foam", shape: "memory", price: 24999, mrp: 34999, rating: 4.8, reviews: 312, badge: "Bestseller", pal: 0, firm: 2.5, cool: 3, support: 3, eco: false },
+    { id: 2, name: "SpineCare Orthopedic Pro", type: "Orthopedic", shape: "ortho", price: 29999, mrp: 39999, rating: 4.7, reviews: 208, badge: "Editor’s pick", pal: 1, firm: 4.5, cool: 3, support: 5, eco: false },
+    { id: 3, name: "Aura Pocket Spring Deluxe", type: "Pocket Spring", shape: "spring", price: 21999, mrp: 29999, rating: 4.6, reviews: 154, badge: "Value", pal: 3, firm: 3.5, cool: 4, support: 3.5, eco: false },
+    { id: 4, name: "Verde Natural Latex", type: "Natural Latex", shape: "latex", price: 34999, mrp: 44999, rating: 4.9, reviews: 97, badge: "New", pal: 2, firm: 3, cool: 5, support: 4, eco: true }
+  ];
+  L.REVIEWS = [
+    { n: "Rohit M.", city: "Pune", r: 5, tags: ["Side sleeper", "Back pain"], t: "My morning back stiffness is gone within two weeks. Firm in the right places." },
+    { n: "Anita S.", city: "Jaipur", r: 5, tags: ["Hot sleeper"], t: "Finally a mattress that stays cool in summer. The cover feels lovely." },
+    { n: "Karan P.", city: "Delhi", r: 4, tags: ["Back pain", "Back sleeper"], t: "Great support for my lower back. Delivery and setup took only a day." },
+    { n: "Meera K.", city: "Bengaluru", r: 5, tags: ["Side sleeper"], t: "Shoulder pain is much better. The memory foam hugs without feeling stuck." },
+    { n: "Imran A.", city: "Lucknow", r: 4, tags: ["Hot sleeper", "Back sleeper"], t: "Breathable and bouncy. Good value for the price." },
+    { n: "Neha T.", city: "Mumbai", r: 5, tags: ["Side sleeper", "Hot sleeper"], t: "Used the 100-night trial and kept it on night three. Easy decision." }
+  ];
+  L.COUPONS = { SLEEP10: { pct: 10 } };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* store.js: pricing, cart, coupon and quiz logic. No DOM, so it can be unit tested. */
+(function (g) {
+  const L = (g.Lunara = g.Lunara || {});
+  L.storage = {
+    get(k, d) { try { const v = JSON.parse(g.localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { g.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  L.size = id => L.SIZES.find(s => s.id === id) || L.SIZES[2];
+  const scale = (v, m) => (m === 1 ? v : Math.round((v * m) / 1000) * 1000 - 1); // Queen is exact; other sizes end in 999
+  L.price = (p, size) => scale(p.price, L.size(size).mult);
+  L.mrp = (p, size) => scale(p.mrp, L.size(size).mult);
+  L.discountPct = p => Math.round((1 - p.price / p.mrp) * 100);
+  L.money = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  L.byId = id => L.PRODUCTS.find(p => p.id === id);
+  L.lineKey = l => `${l.id}|${l.size}|${l.pal}`;
+
+  // cart: lines are unique per product + size + colour
+  L.createCart = function (storage) {
+    let lines = storage.get("lunara_cart", []);
+    const save = () => storage.set("lunara_cart", lines);
+    const find = k => lines.find(l => L.lineKey(l) === k);
+    return {
+      lines: () => lines,
+      count: () => lines.reduce((n, l) => n + l.qty, 0),
+      add(id, size, pal) { const k = L.lineKey({ id, size, pal }), l = find(k); l ? l.qty++ : lines.push({ id, size, pal, qty: 1 }); save(); },
+      setQty(k, q) { const l = find(k); if (!l) return; if (q < 1) return this.remove(k); l.qty = q; save(); },
+      remove(k) { lines = lines.filter(l => L.lineKey(l) !== k); save(); },
+      totals(code) {
+        const subtotal = lines.reduce((s, l) => s + L.price(L.byId(l.id), l.size) * l.qty, 0);
+        const c = L.COUPONS[(code || "").toUpperCase()], discount = c ? Math.round((subtotal * c.pct) / 100) : 0;
+        return { subtotal, discount, total: subtotal - discount };
+      }
+    };
+  };
+
+  // quiz: answers are indexes {pos, wt, feel, pri}
+  L.recommend = function (a) {
+    let t = [2, 3, 4][a.feel];
+    if (a.wt === 2) t += 0.7; if (a.wt === 0) t -= 0.5; if (a.pos === 0) t -= 0.4; if (a.pos === 2) t += 0.4;
+    return L.PRODUCTS.map(p => {
+      let s = -Math.abs(p.firm - t) * 2;
+      if (a.pri === 0) s += p.support; if (a.pri === 1) s += p.cool; if (a.pri === 2) s += (5 - p.price / 10000) * 1.5; if (a.pri === 3 && p.eco) s += 3;
+      return { p, s };
+    }).sort((x, y) => y.s - x.s)[0].p;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* i18n.js: English / Hindi strings. Elements use data-i18n="key"; scripts use L.t(key, vars). */
+(function (g) {
+  const L = (g.Lunara = g.Lunara || {});
+  L.dict = {
+    en: {
+      nav_home: "Home", nav_shop: "Shop", nav_best: "Bestsellers", nav_about: "About", nav_contact: "Contact", nav_quiz: "Sleep Quiz", nav_wish: "Wishlist", nav_account: "Account",
+      lead: "Handcrafted memory foam, orthopedic, spring and latex mattresses, engineered for deeper rest and tested for 100 nights at home.",
+      cta1: "Shop mattresses", cta2: "View bestsellers", quizBand: "Not sure which one fits? Find your mattress in 30 seconds.", quizBandP: "Answer 4 quick questions about how you sleep.", quizBtn: "Start the sleep quiz", find_mine: "Find my mattress",
+      h_cats: "Find your perfect feel", h_best: "Loved by sleepers", view_all: "View all products →", h_layers: "See what’s inside", h_rev: "Real sleep, real feedback", rev_note: "Sample reviews for this demo",
+      sale: "Festive Sleep Sale", h_offer: "Save up to 29%, ends this month", offer_p: "Add code SLEEP10 in your cart for 10% more off.", d: "Days", h: "Hours", m: "Mins", s: "Secs",
+      news_h: "Join the Lunara sleep club", news_p: "Sleep tips and early access to sales. No spam.", subscribe: "Subscribe", thanks: "Thanks for subscribing (demo)",
+      add: "Add to cart", added: "Added to cart", compare: "Compare", compare_now: "Compare now", clear: "Clear", selected: "{n} selected", pick2: "pick at least 2", max3: "You can compare up to 3 mattresses",
+      per_night: "About ₹{n} a night over the 10-year warranty", size: "Size", cover_colour: "Cover colour", save_wish: "Save {name} to wishlist", wish_saved: "Saved to wishlist", wish_removed: "Removed from wishlist",
+      off: "{n}% off", reviews_n: "({n} reviews)", cart: "Your cart", cart_aria: "Cart, {n} items", cart_empty: "Your cart is empty. Add a mattress to get started.", close: "Close",
+      subtotal: "Subtotal", discount: "Discount", total: "Total", checkout: "Checkout", coupon_ph: "Coupon code", apply: "Apply", coupon_ok: "Code {code} applied", coupon_bad: "That code is not valid.", remove: "Remove",
+      qty_dec: "Decrease quantity", qty_inc: "Increase quantity", free_delivery: "Free delivery and setup. Taxes included.", sample_note: "Demo store: products, prices and reviews are sample data.", tag_all: "All", sample_review: "Sample review",
+      q_of: "Question {n} of {m}", your_match: "Your match", retake: "Retake quiz", match_p: "{type} · {price} · firmness {firm}/5. Chosen for your sleeping style, weight and priorities.", add_cart: "Add to cart",
+      cmp_title: "Compare mattresses", r_price: "Price", r_type: "Type", r_firm: "Firmness", r_cool: "Cooling", r_support: "Back support", r_rating: "Rating", r_warranty: "Warranty", yrs10: "10 years",
+      pause: "Pause scene", play: "Play scene", to_day: "Switch to day", to_night: "Switch to night", soon: "This page is part of the next milestone", theme_aria: "Switch between light and dark theme", lang_aria: "Switch language",
+      layer1: "Cooling cover", layer2: "Comfort layer", layer3: "Support core", explode: "Explode layers", collapse: "Close layers",
+      layer1_t: "Quilted breathable cotton with a cooling gel top that pulls heat away so you stay comfortable.", layer2_t: "Contouring foam that relieves pressure on shoulders and hips without feeling stuck.", layer3_t: "High-density base foam that keeps your spine aligned and stops the mattress from sagging.",
+      quiz: [
+        { q: "How do you usually sleep?", o: ["On my side", "On my back", "On my stomach", "I move around"] },
+        { q: "What is your body weight?", o: ["Under 60 kg", "60 to 90 kg", "Over 90 kg"] },
+        { q: "How should it feel?", o: ["Soft", "Medium", "Firm"] },
+        { q: "What matters most?", o: ["Back support", "Cooler sleep", "Lower price", "Eco-friendly"] }
+      ]
+    },
+    hi: {
+      nav_home: "होम", nav_shop: "दुकान", nav_best: "बेस्टसेलर", nav_about: "हमारे बारे में", nav_contact: "संपर्क", nav_quiz: "स्लीप क्विज़", nav_wish: "विशलिस्ट", nav_account: "खाता",
+      lead: "हाथ से तैयार मेमोरी फोम, ऑर्थोपेडिक, स्प्रिंग और लेटेक्स गद्दे, गहरी नींद के लिए बने और घर पर 100 रातों तक आज़माए गए।",
+      cta1: "गद्दे देखें", cta2: "बेस्टसेलर देखें", quizBand: "पक्का नहीं? 30 सेकंड में अपना गद्दा खोजें", quizBandP: "आप कैसे सोते हैं, इस बारे में 4 छोटे सवालों के जवाब दें।", quizBtn: "स्लीप क्विज़ शुरू करें", find_mine: "मेरा गद्दा खोजें",
+      h_cats: "अपना परफेक्ट गद्दा चुनें", h_best: "ग्राहकों के पसंदीदा", view_all: "सभी उत्पाद देखें →", h_layers: "अंदर से देखें", h_rev: "असली नींद, असली राय", rev_note: "इस डेमो के लिए नमूना समीक्षाएँ",
+      sale: "त्योहारी स्लीप सेल", h_offer: "29% तक बचाएँ, इसी महीने खत्म", offer_p: "कार्ट में कोड SLEEP10 डालें और 10% और छूट पाएँ।", d: "दिन", h: "घंटे", m: "मिनट", s: "सेकंड",
+      news_h: "लुनारा स्लीप क्लब से जुड़ें", news_p: "नींद के सुझाव और सेल की पहली जानकारी। कोई स्पैम नहीं।", subscribe: "सब्सक्राइब करें", thanks: "सब्सक्राइब करने के लिए धन्यवाद (डेमो)",
+      add: "कार्ट में जोड़ें", added: "कार्ट में जोड़ा गया", compare: "तुलना करें", compare_now: "अभी तुलना करें", clear: "हटाएँ", selected: "{n} चुने गए", pick2: "कम से कम 2 चुनें", max3: "आप अधिकतम 3 गद्दों की तुलना कर सकते हैं",
+      per_night: "10 साल की वारंटी में लगभग ₹{n} प्रति रात", size: "साइज़", cover_colour: "कवर का रंग", save_wish: "{name} को विशलिस्ट में सहेजें", wish_saved: "विशलिस्ट में सहेजा गया", wish_removed: "विशलिस्ट से हटाया गया",
+      off: "{n}% छूट", reviews_n: "({n} समीक्षाएँ)", cart: "आपका कार्ट", cart_aria: "कार्ट, {n} आइटम", cart_empty: "आपका कार्ट खाली है। शुरू करने के लिए कोई गद्दा जोड़ें।", close: "बंद करें",
+      subtotal: "उप-योग", discount: "छूट", total: "कुल", checkout: "चेकआउट", coupon_ph: "कूपन कोड", apply: "लागू करें", coupon_ok: "कोड {code} लागू हुआ", coupon_bad: "यह कोड मान्य नहीं है।", remove: "हटाएँ",
+      qty_dec: "मात्रा घटाएँ", qty_inc: "मात्रा बढ़ाएँ", free_delivery: "मुफ़्त डिलीवरी और सेटअप। टैक्स शामिल।", sample_note: "यह एक डेमो स्टोर है: उत्पाद, कीमतें और समीक्षाएँ नमूना डेटा हैं।", tag_all: "सभी", sample_review: "नमूना समीक्षा",
+      q_of: "प्रश्न {n} / {m}", your_match: "आपके लिए सही", retake: "दोबारा क्विज़ करें", match_p: "{type} · {price} · सख़्ती {firm}/5। आपके सोने के तरीके, वज़न और प्राथमिकताओं के हिसाब से चुना गया।", add_cart: "कार्ट में जोड़ें",
+      cmp_title: "गद्दों की तुलना", r_price: "कीमत", r_type: "प्रकार", r_firm: "सख़्ती", r_cool: "ठंडक", r_support: "पीठ का सहारा", r_rating: "रेटिंग", r_warranty: "वारंटी", yrs10: "10 साल",
+      pause: "सीन रोकें", play: "सीन चलाएँ", to_day: "दिन करें", to_night: "रात करें", soon: "यह पेज अगले चरण में बनेगा", theme_aria: "लाइट और डार्क थीम बदलें", lang_aria: "भाषा बदलें",
+      layer1: "कूलिंग कवर", layer2: "कम्फर्ट लेयर", layer3: "सपोर्ट कोर", explode: "परतें खोलें", collapse: "परतें बंद करें",
+      layer1_t: "हवादार रज़ाईदार कॉटन और ऊपर कूलिंग जेल, जो गर्मी खींचकर आपको आरामदायक रखता है।", layer2_t: "शरीर के आकार में ढलने वाला फोम, जो कंधों और कूल्हों का दबाव कम करता है।", layer3_t: "ऊँची घनत्व वाला बेस फोम, जो रीढ़ को सीधा रखता है और गद्दे को धँसने से बचाता है।",
+      quiz: [
+        { q: "आप आमतौर पर कैसे सोते हैं?", o: ["करवट लेकर", "पीठ के बल", "पेट के बल", "बार-बार करवट बदलता/बदलती हूँ"] },
+        { q: "आपका वज़न कितना है?", o: ["60 किलो से कम", "60 से 90 किलो", "90 किलो से ज़्यादा"] },
+        { q: "गद्दा कैसा महसूस होना चाहिए?", o: ["नरम", "मध्यम", "सख़्त"] },
+        { q: "आपके लिए सबसे ज़रूरी क्या है?", o: ["पीठ का सहारा", "ठंडी नींद", "कम कीमत", "पर्यावरण के अनुकूल"] }
+      ]
+    }
+  };
+  L.lang = "en";
+  L.t = (key, vars) => {
+    let s = (L.dict[L.lang] && L.dict[L.lang][key]) || L.dict.en[key] || key;
+    if (typeof s === "string" && vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+    return s;
+  };
+  L.setLang = l => {
+    L.lang = l;
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = L.t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-attr]").forEach(el => { const [a, k] = el.dataset.i18nAttr.split(":"); el.setAttribute(a, L.t(k)); });
+    (L.onLang || []).forEach(fn => fn());
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* views.js: pure HTML renderers (strings in, strings out). Also used at build time for the static first paint. */
+(function (g) {
+  const L = (g.Lunara = g.Lunara || {});
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const style = c => `--l1:${c[0]};--l2:${c[1]};--l3:${c[2]}`;
+  L.views = {
+    esc, style,
+    card(p, st) {
+      const size = st.size[p.id] || "queen", pi = st.pal[p.id] ?? p.pal, price = L.price(p, size), liked = st.wish.includes(p.id);
+      const sw = L.PALETTES.map((x, i) => `<button class="sw${i === pi ? " on" : ""}" data-pal="${i}" data-id="${p.id}" aria-pressed="${i === pi}" aria-label="${esc(x.name)}" style="--c:${x.c[1]}"></button>`).join("");
+      const sizes = L.SIZES.map(s => `<option value="${s.id}"${s.id === size ? " selected" : ""}>${s.label} (${s.dim})</option>`).join("");
+      return `<article class="card" data-id="${p.id}"><div class="card-media"><span class="badge">${esc(p.badge)}</span>
+<button class="wish-btn${liked ? " on" : ""}" data-id="${p.id}" aria-pressed="${liked}" aria-label="${esc(L.t("save_wish", { name: p.name }))}"><svg width="20" height="20" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<a class="card-link" data-stub href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true"><svg class="mat" viewBox="0 0 400 240" aria-hidden="true" style="${style(L.PALETTES[pi].c)}"><use href="#mat-${p.shape}"/></svg></a>
+<div class="swatches" role="group" aria-label="${esc(L.t("cover_colour"))}">${sw}</div></div>
+<div class="card-body"><p class="type">${esc(p.type)}</p><h3><a data-stub href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
+<p class="rate">★ ${p.rating} <span>${L.t("reviews_n", { n: p.reviews })}</span></p>
+<p class="price"><b>${L.money(price)}</b><s>${L.money(L.mrp(p, size))}</s><em>${L.t("off", { n: L.discountPct(p) })}</em></p>
+<p class="night-cost">${L.t("per_night", { n: Math.round(price / 3650) })}</p>
+<div class="card-tools"><label class="sr" for="size${p.id}">${L.t("size")}</label><select class="size" id="size${p.id}" data-id="${p.id}">${sizes}</select>
+<label class="cmp"><input type="checkbox" data-cmp="${p.id}"${st.cmp.includes(p.id) ? " checked" : ""}> ${L.t("compare")}</label></div>
+<button class="btn primary add-btn" data-id="${p.id}">${L.t("add")}</button></div></article>`;
+    },
+    cartLine(l) {
+      const p = L.byId(l.id), k = L.lineKey(l), sz = L.size(l.size);
+      return `<div class="line"><svg viewBox="0 0 400 240" aria-hidden="true" style="${style(L.PALETTES[l.pal].c)}"><use href="#mat-${p.shape}"/></svg>
+<div><b>${esc(p.name)}</b><span>${sz.label} · ${esc(L.PALETTES[l.pal].name)}</span><span>${L.money(L.price(p, l.size))}</span>
+<div class="qty"><button data-act="dec" data-k="${k}" aria-label="${L.t("qty_dec")}">−</button><output aria-live="polite">${l.qty}</output><button data-act="inc" data-k="${k}" aria-label="${L.t("qty_inc")}">+</button><button class="rm" data-act="rm" data-k="${k}">${L.t("remove")}</button></div></div></div>`;
+    },
+    chips(tag) {
+      const tags = ["All", ...new Set(L.REVIEWS.flatMap(r => r.tags))];
+      return tags.map(t => `<button class="chip${t === tag ? " on" : ""}" data-tag="${esc(t)}" aria-pressed="${t === tag}">${t === "All" ? L.t("tag_all") : esc(t)}</button>`).join("");
+    },
+    reviews(tag) {
+      return L.REVIEWS.filter(r => tag === "All" || r.tags.includes(tag)).map(r => `<article class="rev"><p class="rate" aria-label="${r.r} out of 5">${"★".repeat(r.r)}${"☆".repeat(5 - r.r)}</p><p>“${esc(r.t)}”</p><p class="who"><b>${esc(r.n)}</b>, ${esc(r.city)} <span class="ver">${L.t("sample_review")}</span></p></article>`).join("");
+    },
+    compare(ps) {
+      const m = v => `<div class="meter" role="img" aria-label="${v} / 5"><i style="width:${(v / 5) * 100}%"></i></div>`;
+      const rows = [["r_price", p => L.money(p.price)], ["r_type", p => esc(p.type)], ["r_firm", p => m(p.firm)], ["r_cool", p => m(p.cool)], ["r_support", p => m(p.support)], ["r_rating", p => "★ " + p.rating], ["r_warranty", () => L.t("yrs10")]];
+      return `<h2 id="cmpTitle">${L.t("cmp_title")}</h2><div class="tbl"><table><thead><tr><th></th>${ps.map(p => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${L.t(r[0])}</th>${ps.map(p => `<td>${r[1](p)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ui.js: small shared helpers (toast, confetti, fly-to-cart, dialogs). */
+(function (g) {
+  const L = g.Lunara, $ = s => document.querySelector(s);
+  const reduce = () => g.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  L.ui = {
+    toast(msg) {
+      const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(L.ui._tid); L.ui._tid = setTimeout(() => t.classList.remove("show"), 2400);
+    },
+    confetti(x, y) {
+      if (reduce()) return;
+      const cols = ["#c9a574", "#7f94bd", "#8aa583", "#b9776d", "#f2c874"];
+      for (let i = 0; i < 36; i++) {
+        const d = document.createElement("i"); d.className = "cf"; d.style.cssText = `left:${x}px;top:${y}px;background:${cols[i % 5]}`; document.body.appendChild(d);
+        const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 160;
+        d.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: `translate(${Math.cos(a) * v}px,${Math.sin(a) * v + 160}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
+          { duration: 1100 + Math.random() * 600, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => d.remove();
+      }
+    },
+    fly(from) {
+      const to = $("#cartBtn"); if (reduce() || !from || !to) return;
+      const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), d = document.createElement("i");
+      d.className = "fly"; d.style.cssText = `left:${a.left + a.width / 2}px;top:${a.top + a.height / 2}px`; document.body.appendChild(d);
+      d.animate([{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(.2)`, opacity: 0.4 }], { duration: 700, easing: "ease-in" }).onfinish = () => d.remove();
+    },
+    // close a <dialog> when the dark backdrop is clicked
+    backdropClose(dlg, close) {
+      dlg.addEventListener("click", e => {
+        const r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+      });
+    }
+  };
+})(window);
+
+/* cart-ui.js: slide-in cart drawer. Uses a native <dialog>, so focus is trapped and Esc works. */
+(function (g) {
+  const L = g.Lunara, $ = s => document.querySelector(s);
+  let opener = null;
+  const slow = () => (g.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+  L.cartUI = {
+    render() {
+      const lines = L.cart.lines(), box = $("#drawerItems");
+      box.innerHTML = lines.length ? lines.map(L.views.cartLine).join("") : `<p class="empty">${L.t("cart_empty")}</p>`;
+      const t = L.cart.totals(L.coupon);
+      $("#sumSub").textContent = L.money(t.subtotal); $("#sumTotal").textContent = L.money(t.total);
+      $("#sumDiscRow").hidden = !t.discount; $("#sumDisc").textContent = "−" + L.money(t.discount);
+    },
+    open() {
+      const d = $("#drawer"); if (d.open) return;
+      opener = document.activeElement; this.render(); d.showModal(); requestAnimationFrame(() => d.classList.add("in"));
+    },
+    close() {
+      const d = $("#drawer"); d.classList.remove("in");
+      setTimeout(() => { d.close(); opener && opener.focus && opener.focus(); }, slow());
+    },
+    init() {
+      const d = $("#drawer");
+      d.addEventListener("cancel", e => { e.preventDefault(); this.close(); });
+      L.ui.backdropClose(d, () => this.close());
+      $("#drawerClose").addEventListener("click", () => this.close());
+      $("#couponForm").addEventListener("submit", e => {
+        e.preventDefault(); const v = $("#couponIn").value.trim().toUpperCase(), msg = $("#couponMsg");
+        if (!v) { L.coupon = ""; } else if (L.COUPONS[v]) { L.coupon = v; msg.textContent = L.t("coupon_ok", { code: v }); } else { msg.textContent = L.t("coupon_bad"); return; }
+        if (!v) msg.textContent = ""; L.storage.set("lunara_coupon", L.coupon); this.render();
+      });
+      d.addEventListener("click", e => {
+        const b = e.target.closest("[data-act]"); if (!b) return;
+        const k = b.dataset.k, l = L.cart.lines().find(x => L.lineKey(x) === k), a = b.dataset.act;
+        if (a === "inc") L.cart.setQty(k, l.qty + 1); if (a === "dec") L.cart.setQty(k, l.qty - 1); if (a === "rm") L.cart.remove(k);
+        L.refresh(); this.render();
+      });
+    }
+  };
+})(window);
+
+/* quiz.js: 4-question "find your mattress" dialog. */
+(function (g) {
+  const L = g.Lunara, $ = s => document.querySelector(s), KEYS = ["pos", "wt", "feel", "pri"];
+  let step = 0, ans = {};
+  function render() {
+    const Q = L.dict[L.lang].quiz, b = $("#quizBody");
+    if (step < Q.length) {
+      b.innerHTML = `<p class="eyebrow">${L.t("q_of", { n: step + 1, m: Q.length })}</p><div class="bar" aria-hidden="true"><i style="width:${(step / Q.length) * 100}%"></i></div><h2 id="quizTitle">${Q[step].q}</h2>
+        <div class="opts">${Q[step].o.map((o, i) => `<button class="opt" data-v="${i}">${o}</button>`).join("")}</div>`;
+    } else {
+      const p = L.recommend(ans);
+      b.innerHTML = `<p class="eyebrow">${L.t("your_match")}</p><h2 id="quizTitle">${L.views.esc(p.name)}</h2>
+        <svg class="rec" viewBox="0 0 400 240" aria-hidden="true" style="${L.views.style(L.PALETTES[p.pal].c)}"><use href="#mat-${p.shape}"/></svg>
+        <p>${L.t("match_p", { type: p.type, price: L.money(p.price), firm: p.firm })}</p>
+        <div class="cta"><button class="btn primary" data-qadd="${p.id}">${L.t("add_cart")}</button><button class="btn ghost" id="retake">${L.t("retake")}</button></div>`;
+      const r = $("#quiz").getBoundingClientRect(); L.ui.confetti(r.left + r.width / 2, r.top + 80);
+    }
+    const f = b.querySelector("button"); f && f.focus();
+  }
+  L.quiz = {
+    open() { step = 0; ans = {}; render(); const d = $("#quiz"); if (!d.open) d.showModal(); },
+    init() {
+      const d = $("#quiz"); L.ui.backdropClose(d, () => d.close());
+      d.addEventListener("click", e => {
+        const o = e.target.closest(".opt"), a = e.target.closest("[data-qadd]");
+        if (o) { ans[KEYS[step]] = +o.dataset.v; step++; render(); }
+        else if (e.target.closest("#retake")) this.open();
+        else if (a) { L.addToCart(+a.dataset.qadd, null, null, a); d.close(); L.cartUI.open(); }
+        else if (e.target.closest("[data-close]")) d.close();
+      });
+      (L.onLang = L.onLang || []).push(() => { if (d.open) render(); });
+    }
+  };
+})(window);
+
+/* compare.js: pick up to 3 mattresses and compare them side by side. */
+(function (g) {
+  const L = g.Lunara, $ = s => document.querySelector(s);
+  L.compare = {
+    bar() {
+      const n = L.state.cmp.length; $("#cmpBar").hidden = !n;
+      $("#cmpText").textContent = L.t("selected", { n }) + (n < 2 ? " (" + L.t("pick2") + ")" : ""); $("#cmpGo").disabled = n < 2;
+    },
+    toggle(box) {
+      const id = +box.dataset.cmp, c = L.state.cmp;
+      if (box.checked && c.length >= 3) { box.checked = false; L.ui.toast(L.t("max3")); return; }
+      L.state.cmp = box.checked ? [...c, id] : c.filter(x => x !== id); this.bar();
+    },
+    open() { $("#cmpBody").innerHTML = L.views.compare(L.state.cmp.map(L.byId)); $("#cmpDlg").showModal(); },
+    clear() { L.state.cmp = []; document.querySelectorAll("[data-cmp]").forEach(c => (c.checked = false)); this.bar(); },
+    init() { const d = $("#cmpDlg"); L.ui.backdropClose(d, () => d.close()); d.addEventListener("click", e => { if (e.target.closest("[data-close]")) d.close(); }); }
+  };
+})(window);
+
+/* scene.js: hero bedroom. The sky shifts from night to dawn as you scroll; a button forces day or night. */
+(function (g) {
+  const L = g.Lunara, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  let mode = "auto", userPaused = false;
+  function setSky(p) {
+    const sc = $(".scene");
+    sc.style.setProperty("--sk1", `rgb(${mix([8, 12, 40], [120, 170, 230], p)})`); sc.style.setProperty("--sk2", `rgb(${mix([45, 58, 120], [255, 205, 150], p)})`);
+    $(".stars").style.opacity = 1 - p; $(".moon").style.opacity = 1 - p;
+    const s = $(".sun"); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 60}px)`;
+    $(".birds").style.opacity = p > 0.6 ? (p - 0.6) / 0.4 : 0;
+    $$(".nightfx,.lampfx").forEach(e => (e.style.opacity = 1 - p)); // moonbeam, dark room and lamp all follow the sky
+  }
+  function onScroll() { if (mode === "auto") { const h = document.documentElement.scrollHeight - g.innerHeight; setSky(h > 0 ? Math.min(1, (g.scrollY / h) * 1.5) : 0); } }
+  L.scene = {
+    labels() { $("#dayBtn").textContent = L.t(mode === "day" ? "to_night" : "to_day"); $("#sceneCtl").textContent = L.t(userPaused ? "play" : "pause"); },
+    init() {
+      let ticking = false;
+      g.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); }, { passive: true });
+      $("#dayBtn").addEventListener("click", () => { mode = mode === "day" ? "night" : "day"; setSky(mode === "day" ? 1 : 0); this.labels(); });
+      $("#sceneCtl").addEventListener("click", e => { userPaused = !userPaused; $("#scene").classList.toggle("paused", userPaused); e.currentTarget.setAttribute("aria-pressed", userPaused); this.labels(); });
+      if ("IntersectionObserver" in g) new IntersectionObserver(es => es.forEach(x => $("#scene").classList.toggle("offscreen", !x.isIntersecting))).observe($("#scene"));
+      (L.onLang = L.onLang || []).push(() => this.labels()); onScroll(); this.labels();
+    }
+  };
+})(window);
+
+/* main.js: wires everything together. */
+(function (g) {
+  const L = g.Lunara, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  L.state = { size: {}, pal: {}, wish: L.storage.get("lunara_wish", []), cmp: [] };
+  L.cart = L.createCart(L.storage); L.coupon = L.storage.get("lunara_coupon", "");
+  let tag = "All";
+
+  L.refresh = function () { // update counters and the cart button label
+    const n = L.cart.count();
+    [["#cartCount", n], ["#wishCount", L.state.wish.length], ["#barCount", n]].forEach(([s, v]) => { const el = $(s); el.textContent = v; if (s !== "#barCount") el.hidden = !v; });
+    $("#cartBtn").setAttribute("aria-label", L.t("cart_aria", { n }));
+  };
+  L.addToCart = function (id, size, pal, from) {
+    const p = L.byId(id); L.cart.add(id, size || L.state.size[id] || "queen", pal ?? L.state.pal[id] ?? p.pal);
+    L.refresh(); L.cartUI.render(); L.ui.fly(from); L.ui.toast(L.t("added"));
+  };
+  function renderGrid() { $("#featuredGrid").innerHTML = L.PRODUCTS.map(p => L.views.card(p, L.state)).join(""); }
+  function renderReviews() { $("#chips").innerHTML = L.views.chips(tag); $("#reviewList").innerHTML = L.views.reviews(tag); }
+  function refreshCard(id, focus) {
+    const el = $(`.card[data-id="${id}"]`), tmp = document.createElement("div"); tmp.innerHTML = L.views.card(L.byId(id), L.state);
+    el.replaceWith(tmp.firstElementChild); if (focus) { const f = $(`.card[data-id="${id}"] ${focus}`); f && f.focus(); }
+  }
+  function pickLayer(n) {
+    $$(".lb").forEach(b => b.classList.toggle("on", +b.dataset.l === n)); $$(".ly").forEach(x => x.classList.toggle("on", +x.dataset.l === n));
+    $("#layerText").textContent = L.t("layer" + n + "_t");
+  }
+  function setTheme(t) { document.documentElement.dataset.theme = t; L.storage.set("lunara_theme", t); }
+
+  document.addEventListener("click", e => {
+    const q = s => e.target.closest(s); let el;
+    if ((el = q(".wish-btn"))) {
+      const id = +el.dataset.id, w = L.state.wish, on = !w.includes(id); L.state.wish = on ? [...w, id] : w.filter(x => x !== id);
+      L.storage.set("lunara_wish", L.state.wish); refreshCard(id, ".wish-btn"); L.refresh(); L.ui.toast(L.t(on ? "wish_saved" : "wish_removed"));
+    } else if ((el = q(".add-btn"))) L.addToCart(+el.dataset.id, null, null, el);
+    else if ((el = q(".sw"))) { L.state.pal[+el.dataset.id] = +el.dataset.pal; refreshCard(+el.dataset.id, `.sw[data-pal="${el.dataset.pal}"]`); }
+    else if (q("#cartBtn, #barCart")) { e.preventDefault(); L.cartUI.open(); }
+    else if (q(".quiz-open")) { e.preventDefault(); L.quiz.open(); }
+    else if (q("#cmpGo")) L.compare.open();
+    else if (q("#cmpClear")) L.compare.clear();
+    else if ((el = q(".lb"))) { pickLayer(+el.dataset.l); $("#layerSvg").classList.add("ex"); $("#explode").textContent = L.t("collapse"); }
+    else if (q("#explode")) { const on = $("#layerSvg").classList.toggle("ex"); $("#explode").textContent = L.t(on ? "collapse" : "explode"); }
+    else if ((el = q(".chip"))) { tag = el.dataset.tag; renderReviews(); const c = $(`.chip[data-tag="${tag}"]`); c && c.focus(); }
+    else if (q("#langBtn")) { L.setLang(L.lang === "en" ? "hi" : "en"); L.storage.set("lunara_lang", L.lang); }
+    else if (q("#themeBtn")) { const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); setTheme(cur === "dark" ? "light" : "dark"); }
+    else if (g.LUNARA_PREVIEW && (el = q("a[data-stub]"))) { e.preventDefault(); L.ui.toast(L.t("soon")); }
+  });
+  document.addEventListener("change", e => {
+    let el;
+    if ((el = e.target.closest(".size"))) { L.state.size[+el.dataset.id] = el.value; refreshCard(+el.dataset.id, ".size"); }
+    else if ((el = e.target.closest("[data-cmp]"))) L.compare.toggle(el);
+  });
+  $("#menuBtn").addEventListener("click", e => { const o = $("#links").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); });
+  $("#newsForm").addEventListener("submit", e => { e.preventDefault(); const r = e.target.getBoundingClientRect(); L.ui.confetti(r.left + r.width / 2, r.top); e.target.reset(); L.ui.toast(L.t("thanks")); });
+  let navTick = false; g.addEventListener("scroll", () => { if (navTick) return; navTick = true; requestAnimationFrame(() => { navTick = false; $("#nav").classList.toggle("stuck", g.scrollY > 8); }); }, { passive: true });
+
+  // countdown to the end of the current month, so the sale banner never goes stale
+  function tick() {
+    const n = new Date(), end = new Date(n.getFullYear(), n.getMonth() + 1, 0, 23, 59, 59), d = Math.max(0, end - n) / 1000;
+    const v = [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)];
+    ["tD", "tH", "tM", "tS"].forEach((id, i) => ($("#" + id).textContent = String(v[i]).padStart(2, "0")));
+  }
+  let timer = null; const run = () => { clearInterval(timer); if (!document.hidden) { tick(); timer = setInterval(tick, 1000); } };
+  document.addEventListener("visibilitychange", run); run();
+
+  L.onLang = L.onLang || []; L.onLang.push(() => { renderGrid(); renderReviews(); L.compare.bar(); L.cartUI.render(); L.refresh(); pickLayer($(".lb.on") ? +$(".lb.on").dataset.l : 1); $("#explode").textContent = L.t($("#layerSvg").classList.contains("ex") ? "collapse" : "explode"); });
+  const th = L.storage.get("lunara_theme", null); if (th) document.documentElement.dataset.theme = th;
+  L.cartUI.init(); L.quiz.init(); L.compare.init(); L.scene.init();
+  const lang = L.storage.get("lunara_lang", "en"); if (lang !== "en") L.setLang(lang); else { renderGrid(); renderReviews(); }
+  L.refresh(); pickLayer(1);
+  const io = "IntersectionObserver" in g ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.1 }) : null;
+  $$(".reveal").forEach(el => (io ? io.observe(el) : el.classList.add("in")));
+})(window);
+</script>
+</body>
+</html>

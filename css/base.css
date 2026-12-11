@@ -1,0 +1,19 @@
+/* base.css: design tokens, reset, typography, utilities */
+:root{--bg:#faf6f0;--surface:#fff;--text:#1d2540;--muted:#4f5873;--line:#e2d9ca;--accent:#85561f;--accent-ink:#fff;--soft:#f1e9dc;--hero:#efe6d8;--navy:#1d2540;--navy-ink:#f3eee6;--gold:#e2bd85;--ok:#17703f;
+--hi:rgba(255,255,255,.75);--shadow:0 12px 32px rgba(29,37,64,.12);--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Noto Sans Devanagari",system-ui,Arial,sans-serif;--r:1.25rem;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1424;--surface:#182036;--text:#f3eee6;--muted:#b4bcd4;--line:#2a3452;--accent:#d9a766;--accent-ink:#14110a;--soft:#1c2540;--hero:#141b30;--navy:#0a0e1c;--ok:#4cc58a;--hi:rgba(255,255,255,.07);--shadow:0 12px 32px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1424;--surface:#182036;--text:#f3eee6;--muted:#b4bcd4;--line:#2a3452;--accent:#d9a766;--accent-ink:#14110a;--soft:#1c2540;--hero:#141b30;--navy:#0a0e1c;--ok:#4cc58a;--hi:rgba(255,255,255,.07);--shadow:0 12px 32px rgba(0,0,0,.45);color-scheme:dark}
+:lang(hi){--serif:"Noto Sans Devanagari",Georgia,serif}
+html{scroll-behavior:smooth;scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit;text-decoration:none}h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;margin:0}p{margin:0}
+.ic{display:block;flex:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eyebrow{margin:0 0 .75rem;font:600 .75rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.section{padding:5.25rem max(1.5rem,5vw) 0}.head{margin-bottom:2.1rem}.head h2{font-size:clamp(2rem,4vw,3rem);font-weight:600}
+.head.row{display:flex;justify-content:space-between;align-items:end;gap:1rem}.link{font-weight:600;color:var(--accent)}.link:hover{text-decoration:underline}
+.js .reveal:not(.in){opacity:0;transform:translateY(1.5rem)}.reveal{transition:opacity .7s,transform .7s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal:not(.in){opacity:1;transform:none}}
